@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIGURAL 1 | Persona Research &amp; Consulting</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-dark: #091a2b;
+    --gold: #c9a227;
+    --white: #ffffff;
+    --bg: #f5f4f0;
+    --text: #1e293b;
+    --muted: #5a6a7d;
+    --border: #d5dce4;
+    --ok: #15803d;
+    --err: #b91c1c;
+    --tint: #edf2f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
+
+  header {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 3px solid var(--gold);
+    padding: 13px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .h-brand { font-size: 0.98rem; font-weight: 700; letter-spacing: 0.4px; }
+  .h-sub { font-size: 0.74rem; color: #cbd5e1; margin-top: 1px; }
+  .timer {
+    background: var(--navy-dark);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.8px;
+    font-variant-numeric: tabular-nums;
+    min-width: 82px;
+    text-align: center;
+  }
+  .timer.warn { background: var(--err); border-color: #fca5a5; }
+
+  .hidden { display: none !important; }
+  .wrap { max-width: 1140px; margin: 24px auto; padding: 0 16px 48px; }
+
+  /* Login Minimalis */
+  .login-box {
+    max-width: 430px;
+    margin: 76px auto 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: 6px;
+    padding: 36px 32px;
+  }
+  .login-org {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .login-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .login-meta {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .f-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .f-input {
+    width: 100%; padding: 10px 12px; border: 1px solid #b5c0cc; border-radius: 4px;
+    font-size: 0.95rem; color: var(--text); background: var(--white);
+  }
+  .f-input:focus { outline: none; border-color: var(--navy); }
+  .f-err { font-size: 0.8rem; color: var(--err); margin-top: 6px; font-weight: 600; }
+
+  .btn {
+    background: var(--navy); color: var(--white); border: 1px solid var(--navy);
+    border-radius: 4px; padding: 10px 18px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { background: var(--navy-dark); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-gold { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  .btn-gold:hover:not(:disabled) { background: #b5911f; border-color: #b5911f; }
+  .btn-outline { background: var(--white); color: var(--navy); border: 1px solid #9aa8b8; }
+  .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+  .btn-full { width: 100%; margin-top: 18px; padding: 11px 18px; }
+
+  /* Exam Grid */
+  .exam-grid { display: grid; grid-template-columns: 1fr 272px; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .exam-grid { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 22px; }
+  .q-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .q-top strong { color: var(--navy); font-size: 0.92rem; }
+  .q-cat { color: var(--navy); font-weight: 600; }
+  .q-prompt { font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+
+  .stim-box {
+    border: 1px solid var(--border); border-radius: 4px; background: #fbfcfd;
+    padding: 16px; margin-bottom: 18px; display: flex; justify-content: center; align-items: center; overflow-x: auto;
+  }
+  .stim-box svg { max-width: 100%; height: auto; display: block; }
+
+  .opts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .opts-grid { grid-template-columns: repeat(2, 1fr); } }
+  .opt-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 4px;
+    padding: 8px 6px 10px; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 6px; min-height: 118px;
+  }
+  .opt-card:hover { border-color: #7b8fa6; background: #fafbfc; }
+  .opt-card.selected { border: 2px solid var(--navy); background: var(--tint); padding: 7px 5px 9px; }
+  .opt-card svg { max-width: 100%; height: auto; display: block; }
+  .opt-key { font-size: 0.84rem; font-weight: 700; color: var(--navy); }
+
+  .q-foot {
+    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .auto-lbl { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  /* Sidebar */
+  .nav-title { font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
+  .nav-btn {
+    aspect-ratio: 1; border: 1px solid var(--border); border-radius: 4px; background: var(--white);
+    color: var(--text); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+  .nav-btn:hover { border-color: var(--navy); }
+  .nav-btn.answered { background: #e6ecf4; border-color: #7b93ad; color: var(--navy); }
+  .nav-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .nav-btn.active.answered { border: 2px solid var(--gold); }
+  .nav-stat { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+
+  /* Result */
+  .res-head {
+    background: var(--navy); color: var(--white); border-bottom: 3px solid var(--gold);
+    border-radius: 6px; padding: 24px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .score-big { font-size: 2.3rem; font-weight: 700; color: var(--gold); line-height: 1.1; }
+  .gas-note { font-size: 0.8rem; color: #cbd5e1; margin-top: 6px; }
+
+  .recap-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; }
+  .recap-tbl th, .recap-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .recap-tbl th { background: #f1f4f8; color: var(--navy); font-weight: 700; }
+  .recap-tbl td.c, .recap-tbl th.c { text-align: center; width: 90px; }
+
+  .rev-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .rev-card.ok { border-left: 4px solid var(--ok); }
+  .rev-card.no { border-left: 4px solid var(--err); }
+  .rev-opts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
+  @media (max-width: 680px) { .rev-opts { grid-template-columns: repeat(2, 1fr); } }
+  .rev-opt {
+    border: 1px solid var(--border); border-radius: 4px; padding: 6px; text-align: center;
+    font-size: 0.76rem; font-weight: 700; color: var(--navy); background: #fbfcfd;
+  }
+  .rev-opt.key { border-color: var(--ok); background: #f0fdf4; }
+  .rev-opt.wrong { border-color: var(--err); background: #fef2f2; }
+  .rev-exp {
+    margin-top: 10px; padding: 10px 12px; background: #f5f7fa;
+    border: 1px solid var(--border); border-radius: 4px; font-size: 0.86rem;
+  }
+  .ok-txt { color: var(--ok); font-weight: 700; }
+  .no-txt { color: var(--err); font-weight: 700; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(9,26,43,0.55); z-index: 90;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-card {
+    background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--gold);
+    border-radius: 6px; padding: 22px; max-width: 400px; width: 100%;
+  }
+  .modal-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+  .modal-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+  .modal-btns { display: flex; justify-content: flex-end; gap: 8px; }
+
+  @media print {
+    header, .no-print { display: none !important; }
+    body { background: #fff; }
+    .rev-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="h-brand">PERSONA RESEARCH &amp; CONSULTING</div>
+    <div class="h-sub">VIGURAL 1</div>
+  </div>
+  <div class="timer" id="timerDisplay">60:00</div>
+</header>
+
+<div class="wrap">
+  <!-- Login Minimalis -->
+  <div class="login-box" id="loginScreen">
+    <div class="login-org">PERSONA RESEARCH &amp; CONSULTING</div>
+    <h1 class="login-title">VIGURAL 1</h1>
+    <div class="login-meta">50 Soal &bull; 60 Menit</div>
+
+    <label class="f-label" for="namaSiswa">Nama Lengkap Peserta</label>
+    <input class="f-input" type="text" id="namaSiswa" placeholder="Masukkan nama lengkap" autocomplete="off">
+    <div class="f-err hidden" id="loginErr">Nama lengkap wajib diisi.</div>
+
+    <button class="btn btn-gold btn-full" onclick="startExam()">Mulai Tes</button>
+  </div>
+
+  <!-- Ujian -->
+  <div class="exam-grid hidden" id="examScreen">
+    <div class="panel">
+      <div class="q-top">
+        <div>
+          <strong id="qNumLabel">Soal 1 / 50</strong>
+          &nbsp;|&nbsp;
+          <span class="q-cat" id="qCatLabel">Subtes</span>
+        </div>
+        <span id="qDiffLabel">Sedang</span>
+      </div>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="stim-box" id="qStimulus"></div>
+      <div class="opts-grid" id="qOptions"></div>
+      <div class="q-foot">
+        <button class="btn btn-outline" id="prevBtn" onclick="prevQ()">Sebelumnya</button>
+        <label class="auto-lbl"><input type="checkbox" id="autonextToggle" checked> AUTONEXT</label>
+        <button class="btn" id="nextBtn" onclick="nextQ()">Berikutnya</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="nav-title">Navigasi Nomor (1–50)</div>
+      <div class="nav-grid" id="navGrid"></div>
+      <button class="btn btn-gold" style="width:100%;" onclick="openConfirm()">Akhiri &amp; Lihat Hasil</button>
+      <div class="nav-stat" id="progressText">Terjawab: 0 / 50</div>
+    </div>
+  </div>
+
+  <!-- Hasil -->
+  <div class="hidden" id="resultScreen">
+    <div class="res-head">
+      <div>
+        <div style="font-size:0.78rem; letter-spacing:1px; color:#cbd5e1;">HASIL TES &bull; VIGURAL 1</div>
+        <div style="font-size:1.25rem; font-weight:700; margin-top:4px;" id="resName">Peserta</div>
+        <div style="font-size:0.86rem; color:#e2e8f0; margin-top:4px;" id="resStats">Benar: 0 | Salah: 0 | Kosong: 0</div>
+        <div class="gas-note" id="gasStatus">Status Google Sheets: Menunggu...</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.76rem; color:#cbd5e1;">SKOR TOTAL</div>
+        <div class="score-big" id="resScore">0</div>
+        <div style="font-size:0.8rem; color:#cbd5e1;" id="resFrac">0 / 50</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <strong style="color:var(--navy); font-size:0.95rem;">Rekap Skor per Subtes</strong>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="window.print()">Cetak Hasil</button>
+          <button class="btn" onclick="location.reload()">Ulangi Tes</button>
+        </div>
+      </div>
+      <table class="recap-tbl">
+        <thead>
+          <tr><th>Subtes</th><th class="c">Benar</th><th class="c">Total</th></tr>
+        </thead>
+        <tbody id="recapBody"></tbody>
+      </table>
+    </div>
+
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi -->
+<div class="modal-bg hidden" id="confirmModal">
+  <div class="modal-card">
+    <h3>Akhiri Tes?</h3>
+    <p id="confirmMsg">Apakah Anda yakin ingin mengakhiri tes?</p>
+    <div class="modal-btns">
+      <button class="btn btn-outline" onclick="closeConfirm()">Batal</button>
+      <button class="btn btn-gold" onclick="confirmSubmit()">Ya, Akhiri</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// KONFIGURASI GOOGLE APPS SCRIPT
+// Tempel URL Web App Google Apps Script Anda di variabel GAS_URL.
+// =====================================================================
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
+
+async function submitToGAS(payload) {
+  const el = document.getElementById('gasStatus');
+  if (!GAS_URL) {
+    if (el) el.textContent = "Status Google Sheets: Mode lokal (GAS_URL belum diisi)";
+    return { skipped: true };
+  }
+  try {
+    if (el) el.textContent = "Status Google Sheets: Mengirim hasil...";
+    await fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (el) el.textContent = "Status Google Sheets: Berhasil dikirim";
+    return { ok: true };
+  } catch (err) {
+    console.error("GAS error:", err);
+    if (el) el.textContent = "Status Google Sheets: Gagal mengirim";
+    return { ok: false, error: err };
+  }
+}
+
+// =====================================================================
+// UTILITAS PRNG & SVG VEKTOR (SERI VIGURAL 1)
+// =====================================================================
+const NAVY = "#0f2942";
+const GOLD = "#c9a227";
+const SLATE = "#475569";
+const TINT = "#e6eef6";
+const WARM = "#faf4e1";
+
+function mulberry32(seed) {
+  return function() {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(7731542);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function optBox(inner, w = 88, h = 76) {
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>${inner}</svg>`;
+}
+
+function polyPts(cx, cy, r, sides, deg = -90) {
+  const out = [];
+  for (let i = 0; i < sides; i++) {
+    const a = (deg + (360 / sides) * i) * Math.PI / 180;
+    out.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return out.join(' ');
+}
+
+const SEGS = {
+  T: (x,y,s) => [x, y, x+s, y],
+  B: (x,y,s) => [x, y+s, x+s, y+s],
+  L: (x,y,s) => [x, y, x, y+s],
+  R: (x,y,s) => [x+s, y, x+s, y+s],
+  H: (x,y,s) => [x, y+s/2, x+s, y+s/2],
+  V: (x,y,s) => [x+s/2, y, x+s/2, y+s],
+  D1: (x,y,s) => [x, y, x+s, y+s],
+  D2: (x,y,s) => [x+s, y, x, y+s]
+};
+function drawSegs(list, x, y, s = 38, col = NAVY, sw = 2.6) {
+  return list.map(k => {
+    const [x1,y1,x2,y2] = SEGS[k](x,y,s);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="square"/>`;
+  }).join('');
+}
+function xorList(a, b) {
+  const s = new Set(a);
+  b.forEach(k => s.has(k) ? s.delete(k) : s.add(k));
+  return Array.from(s);
+}
+function eqList(a, b) {
+  if (a.length !== b.length) return false;
+  const s = new Set(a);
+  return b.every(k => s.has(k));
+}
+
+function drawGlyphV1(cx, cy, sc = 1, rot = 0, fx = false, fy = false, id = 0) {
+  const sx = fx ? -sc : sc, sy = fy ? -sc : sc;
+  let g = '';
+  if (id === 0) {
+    g = `<path d="M -12 18 L -12 -18 L 10 -18 L 10 -3 L 2 -3 L 13 18 L 4 18 L -4 1 L -4 18 Z" fill="${TINT}" stroke="${NAVY}" stroke-width="1.9" stroke-linejoin="round"/>
+         <circle cx="4" cy="-10.5" r="3" fill="${GOLD}"/>`;
+  } else if (id === 1) {
+    g = `<path d="M -15 14 L -15 -14 L 14 -14 L 14 -6 L -6 -6 L -6 4 L 6 4 L 6 14 Z" fill="${WARM}" stroke="${NAVY}" stroke-width="1.9" stroke-linejoin="round"/>
+         <rect x="6" y="-14" width="8" height="8" fill="${NAVY}"/>
+         <circle cx="-10" cy="9" r="2.6" fill="${GOLD}"/>`;
+  } else if (id === 2) {
+    g = `<line x1="-11" y1="-18" x2="-11" y2="18" stroke="${NAVY}" stroke-width="3" stroke-linecap="square"/>
+         <polygon points="-11,-17 15,-17 8,-6 15,5 -11,5" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8" stroke-linejoin="round"/>
+         <rect x="-11" y="-17" width="8" height="11" fill="${GOLD}"/>
+         <circle cx="-11" cy="18" r="3" fill="${NAVY}"/>`;
+  } else {
+    g = `<path d="M 12 -14 L -14 -14 L -14 14 L 12 14 L 12 0 L 0 0 L 0 7 L 4 7 L 4 6 L -6 6 L -6 -6 L 12 -6 Z" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8" stroke-linejoin="round"/>
+         <circle cx="10" cy="-10" r="2.8" fill="${GOLD}"/>`;
+  }
+  return `<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${sx},${sy})">${g}</g>`;
+}
+
+function isoCube(x, y, z, ox, oy, s = 16) {
+  const dx = s * 0.866, dy = s * 0.5;
+  const px = ox + (x - y) * dx, py = oy + (x + y) * dy - z * s;
+  const top = `${px.toFixed(1)},${(py-s).toFixed(1)} ${(px+dx).toFixed(1)},${(py-dy).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} ${(px-dx).toFixed(1)},${(py-dy).toFixed(1)}`;
+  const left = `${(px-dx).toFixed(1)},${(py-dy).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} ${px.toFixed(1)},${(py+s).toFixed(1)} ${(px-dx).toFixed(1)},${(py+dy).toFixed(1)}`;
+  const right = `${px.toFixed(1)},${py.toFixed(1)} ${(px+dx).toFixed(1)},${(py-dy).toFixed(1)} ${(px+dx).toFixed(1)},${(py+dy).toFixed(1)} ${px.toFixed(1)},${(py+s).toFixed(1)}`;
+  return `<polygon points="${left}" fill="#94a3b8" stroke="${NAVY}" stroke-width="1.05" stroke-linejoin="round"/>` +
+         `<polygon points="${right}" fill="#cbd5e1" stroke="${NAVY}" stroke-width="1.05" stroke-linejoin="round"/>` +
+         `<polygon points="${top}" fill="#f8fafc" stroke="${NAVY}" stroke-width="1.05" stroke-linejoin="round"/>`;
+}
+function voxelStack(heights, ox = 130, oy = 108, s = 16.5) {
+  let out = '', total = 0;
+  for (let x = 0; x < heights.length; x++) {
+    for (let y = 0; y < heights[x].length; y++) {
+      total += heights[x][y];
+      for (let z = 0; z < heights[x][y]; z++) out += isoCube(x, y, z, ox, oy, s);
+    }
+  }
+  return { svg: out, total };
+}
+
+function drawFaceSym(sym, cx, cy, sz = 18) {
+  switch (sym) {
+    case 'A': return `<text x="${cx}" y="${cy+7}" font-size="${sz}" font-weight="700" fill="${NAVY}" text-anchor="middle">A</text>`;
+    case 'B': return `<text x="${cx}" y="${cy+7}" font-size="${sz}" font-weight="700" fill="${NAVY}" text-anchor="middle">B</text>`;
+    case 'C': return `<text x="${cx}" y="${cy+7}" font-size="${sz}" font-weight="700" fill="${NAVY}" text-anchor="middle">C</text>`;
+    case 'D': return `<text x="${cx}" y="${cy+7}" font-size="${sz}" font-weight="700" fill="${NAVY}" text-anchor="middle">D</text>`;
+    case 'E': return `<text x="${cx}" y="${cy+7}" font-size="${sz}" font-weight="700" fill="${NAVY}" text-anchor="middle">E</text>`;
+    case 'F': return `<text x="${cx}" y="${cy+7}" font-size="${sz}" font-weight="700" fill="${NAVY}" text-anchor="middle">F</text>`;
+    default: return '';
+  }
+}
+
+// =====================================================================
+// BANK 50 SOAL BARU (12 SUBTES)
+// =====================================================================
+function buildRawBank() {
+  const qs = [];
+
+  // 1. Figural Series (5 soal)
+  const series = [
+    {
+      diff: 'Mudah',
+      prompt: 'Amati rotasi batang penunjuk (−45° CCW) dan pertambahan titik di atas garis. Pilih langkah ke-5.',
+      steps: [{ang:0,d:1},{ang:315,d:2},{ang:270,d:3},{ang:225,d:4}],
+      ans: {ang:180,d:5},
+      ds: [{ang:180,d:4},{ang:135,d:5},{ang:225,d:5},{ang:180,d:6}],
+      draw: (it,cx,cy,s) => `<circle cx="${cx}" cy="${cy-4*s}" r="${18*s}" fill="#fff" stroke="${NAVY}" stroke-width="1.6"/>` +
+        `<g transform="translate(${cx},${cy-4*s}) rotate(${it.ang})"><line x1="0" y1="0" x2="0" y2="${-15*s}" stroke="${NAVY}" stroke-width="2.6"/><circle cx="0" cy="${-15*s}" r="${3*s}" fill="${GOLD}"/></g>` +
+        Array.from({length:it.d},(_,k)=>`<circle cx="${cx-((it.d-1)*6*s)/2+k*6*s}" cy="${cy+22*s}" r="${2.2*s}" fill="${NAVY}"/>`).join(''),
+      explain: 'Batang berputar 45° berlawanan arah jarum jam tiap langkah (0°→315°→270°→225°→180°) dan titik bertambah menjadi 5.'
+    },
+    {
+      diff: 'Sedang',
+      prompt: 'Perhatikan perubahan jumlah bilah kipas (2→3→4→5) dan pengisian pusat lingkaran (penuh/kosong). Pilih gambar ke-5.',
+      steps: [{b:2,f:true},{b:3,f:false},{b:4,f:true},{b:5,f:false}],
+      ans: {b:6,f:true},
+      ds: [{b:6,f:false},{b:5,f:true},{b:7,f:true},{b:4,f:true}],
+      draw: (it,cx,cy,s) => {
+        let out = '';
+        for (let i=0;i<it.b;i++){
+          const a = (-90 + (360/it.b)*i)*Math.PI/180;
+          out += `<line x1="${cx}" y1="${cy}" x2="${(cx+21*s*Math.cos(a)).toFixed(1)}" y2="${(cy+21*s*Math.sin(a)).toFixed(1)}" stroke="${NAVY}" stroke-width="2.4"/>`;
+        }
+        out += `<circle cx="${cx}" cy="${cy}" r="${7*s}" fill="${it.f?GOLD:'#fff'}" stroke="${NAVY}" stroke-width="1.8"/>`;
+        return out;
+      },
+      explain: 'Jumlah bilah bertambah +1 setiap langkah menjadi 6 dan lingkaran pusat kembali terisi warna emas.'
+    },
+    {
+      diff: 'Sedang',
+      prompt: 'Amati dua kotak kecil pada grid 3×3: kotak navy bergerak mendatar ke kanan tiap baris, titik emas bergerak mundur.',
+      steps: [{n:0,g:8},{n:1,g:7},{n:2,g:6},{n:3,g:5}],
+      ans: {n:4,g:4},
+      ds: [{n:4,g:5},{n:5,g:3},{n:3,g:4},{n:4,g:3}],
+      draw: (it,cx,cy,s) => {
+        const w=14*s, ox=cx-1.5*w, oy=cy-1.5*w;
+        let out = '';
+        for (let r=0;r<3;r++) for (let c=0;c<3;c++){
+          const idx = r*3+c;
+          out += `<rect x="${ox+c*w}" y="${oy+r*w}" width="${w}" height="${w}" fill="${idx===it.n?NAVY:'#fff'}" stroke="#cbd5e1" stroke-width="1"/>`;
+          if (idx===it.g) out += `<circle cx="${ox+c*w+w/2}" cy="${oy+r*w+w/2}" r="${4*s}" fill="${GOLD}"/>`;
+        }
+        return out;
+      },
+      explain: 'Indeks kotak navy naik +1 (0→1→2→3→4) dan indeks titik emas turun −1 (8→7→6→5→4) sehingga bertemu di petak tengah.'
+    },
+    {
+      diff: 'Sulit',
+      prompt: 'Pola berulang pada arsiran kuadran berputar 90° CCW dan sudut luar berubah dari 3 hingga 6. Pilih pola ke-5.',
+      steps: [{q:0,n:3},{q:3,n:4},{q:2,n:5},{q:1,n:6}],
+      ans: {q:0,n:7},
+      ds: [{q:0,n:6},{q:1,n:7},{q:2,n:7},{q:3,n:7}],
+      draw: (it,cx,cy,s) => {
+        const r = 14*s;
+        const p = [
+          `M ${cx} ${cy} L ${cx} ${cy-r} A ${r} ${r} 0 0 0 ${cx-r} ${cy} Z`,
+          `M ${cx} ${cy} L ${cx} ${cy-r} A ${r} ${r} 0 0 1 ${cx+r} ${cy} Z`,
+          `M ${cx} ${cy} L ${cx+r} ${cy} A ${r} ${r} 0 0 1 ${cx} ${cy+r} Z`,
+          `M ${cx} ${cy} L ${cx-r} ${cy} A ${r} ${r} 0 0 0 ${cx} ${cy+r} Z`
+        ];
+        return `<polygon points="${polyPts(cx,cy,23*s,it.n)}" fill="none" stroke="${NAVY}" stroke-width="1.5"/>` +
+               `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${NAVY}" stroke-width="1.2"/>` +
+               `<path d="${p[it.q]}" fill="${GOLD}"/>`;
+      },
+      explain: 'Kuadran emas berputar 90° CCW (0→3→2→1→0) dan jumlah sisi poligon luar naik +1 menjadi 7 (heptagon).'
+    },
+    {
+      diff: 'Sulit',
+      prompt: 'Setiap langkah menukar warna isi persegi atas dan bawah serta menambah 1 batang vertikal di sisi kanan. Pilih langkah ke-5.',
+      steps: [{top:true,bars:1},{top:false,bars:2},{top:true,bars:3},{top:false,bars:4}],
+      ans: {top:true,bars:5},
+      ds: [{top:false,bars:5},{top:true,bars:4},{top:false,bars:4},{top:true,bars:6}],
+      draw: (it,cx,cy,s) => {
+        let out = `<rect x="${cx-18*s}" y="${cy-18*s}" width="${16*s}" height="${16*s}" fill="${it.top?NAVY:'#fff'}" stroke="${NAVY}" stroke-width="1.4"/>`;
+        out += `<rect x="${cx-18*s}" y="${cy+2*s}" width="${16*s}" height="${16*s}" fill="${it.top?'#fff':NAVY}" stroke="${NAVY}" stroke-width="1.4"/>`;
+        for (let b=0;b<it.bars;b++){
+          const bx = cx + 4*s + b*4*s;
+          out += `<line x1="${bx}" y1="${cy-16*s}" x2="${bx}" y2="${cy+16*s}" stroke="${GOLD}" stroke-width="2"/>`;
+        }
+        return out;
+      },
+      explain: 'Pada langkah ganjil ke-5, persegi atas kembali terisi navy dan terdapat 5 garis vertikal emas di sisi kanan.'
+    }
+  ];
+  series.forEach(sp => {
+    let inner = '';
+    for (let i=0;i<4;i++){
+      const x = 10 + i*84;
+      inner += `<rect x="${x}" y="10" width="76" height="80" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="1.4"/>`;
+      inner += sp.draw(sp.steps[i], x+38, 50, 0.92);
+    }
+    inner += `<rect x="346" y="10" width="76" height="80" rx="4" fill="${WARM}" stroke="${GOLD}" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+    inner += `<text x="384" y="59" font-size="28" font-weight="700" fill="${NAVY}" text-anchor="middle">?</text>`;
+    qs.push({
+      cat: 'Figural Series (Deret Gambar)',
+      diff: sp.diff,
+      prompt: sp.prompt,
+      stimulus: `<svg width="432" height="100" viewBox="0 0 432 100" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`,
+      correctSvg: optBox(sp.draw(sp.ans, 44, 38, 0.88)),
+      distractorSvgs: sp.ds.map(d => optBox(sp.draw(d, 44, 38, 0.88))),
+      explain: sp.explain
+    });
+  });
+
+  // 2. Figural Matrix 3×3 (5 soal)
+  [
+    { diff:'Mudah', rows:[[['T','L'],['B','R']],[['H','D1'],['V','D1']],[['T','B','V'],['T','L']]], explain:'XOR baris 3: {T,B,V} XOR {T,L} = {B,V,L}.' },
+    { diff:'Sedang', rows:[[['L','R','V'],['L','H']],[['T','B','D2'],['B','D1']],[['T','R','H','D2'],['R','H','V']]], explain:'XOR baris 3: R dan H saling menghapus, tersisa {T,D2,V}.' },
+    { diff:'Sedang', rows:[[['T','D1','D2'],['B','D2']],[['L','R','H'],['R','D1']],[['T','B','L','R','D1'],['T','L','R','D2']]], explain:'XOR baris 3: T, L, dan R hilang, tersisa {B,D1,D2}.' },
+    { diff:'Sulit', rows:[[['T','L','H'],['B','L']],[['R','V','D1'],['V','D2']],[['T','B','H','V','D1'],['B','H','V','R']]], explain:'XOR baris 3: B, H, dan V hilang, tersisa {T,D1,R}.' },
+    { diff:'Sulit', rows:[[['L','R','D1','D2'],['L','D1']],[['T','B','H','V'],['B','V']],[['T','L','B','D1','H'],['T','R','B','D1','V']]], explain:'XOR baris 3: T, B, dan D1 hilang, menyisakan {L,H,R,V}.' }
+  ].forEach(sp => {
+    const ans = xorList(sp.rows[2][0], sp.rows[2][1]);
+    let inner = `<rect x="20" y="10" width="270" height="198" fill="#fff" stroke="${NAVY}" stroke-width="1.8"/>`;
+    inner += `<line x1="110" y1="10" x2="110" y2="208" stroke="${NAVY}" stroke-width="1.2"/>`;
+    inner += `<line x1="200" y1="10" x2="200" y2="208" stroke="${NAVY}" stroke-width="1.2"/>`;
+    inner += `<line x1="20" y1="76" x2="290" y2="76" stroke="${NAVY}" stroke-width="1.2"/>`;
+    inner += `<line x1="20" y1="142" x2="290" y2="142" stroke="${NAVY}" stroke-width="1.2"/>`;
+    for (let r=0;r<3;r++){
+      inner += drawSegs(sp.rows[r][0], 46, 24+r*66, 38);
+      inner += drawSegs(sp.rows[r][1], 136, 24+r*66, 38);
+      if (r<2) inner += drawSegs(xorList(sp.rows[r][0], sp.rows[r][1]), 226, 24+r*66, 38);
+      else inner += `<text x="245" y="185" font-size="30" font-weight="700" fill="${GOLD}" text-anchor="middle">?</text>`;
+    }
+    const keys = Object.keys(SEGS);
+    const ds = [];
+    while (ds.length < 4){
+      const c = ans.slice();
+      const fk = keys[Math.floor(rng()*keys.length)];
+      const i = c.indexOf(fk);
+      if (i>=0) c.splice(i,1); else c.push(fk);
+      if (!eqList(c,ans) && !ds.some(d=>eqList(d,c))) ds.push(c);
+    }
+    qs.push({
+      cat: 'Figural Matrix (Matriks Gambar)',
+      diff: sp.diff,
+      prompt: 'Setiap baris mengikuti aturan XOR: segmen garis yang sama di kolom 1 dan 2 saling menghilangkan. Pilih isi sel (?).',
+      stimulus: `<svg width="310" height="218" viewBox="0 0 310 218" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`,
+      correctSvg: optBox(drawSegs(ans, 25, 19, 38)),
+      distractorSvgs: ds.map(d => optBox(drawSegs(d, 25, 19, 38))),
+      explain: sp.explain
+    });
+  });
+
+  // 3. Figural Classification (4 soal)
+  [
+    { diff:'Mudah', prompt:'Empat bangun memiliki sudut siku-siku (90°), satu tidak. Pilih gambar yang berbeda.',
+      ok:`<polygon points="22,56 36,20 68,20 54,56" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+      ds:[
+        `<rect x="24" y="18" width="40" height="40" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<rect x="16" y="24" width="56" height="28" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="24,18 44,18 44,38 64,38 64,58 24,58" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="24,56 64,56 24,16" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Persegi, persegi panjang, bentuk L, dan segitiga siku-siku semuanya memiliki sudut 90°. Jajar genjang miring tidak.'
+    },
+    { diff:'Sedang', prompt:'Empat opsi adalah hasil rotasi dari huruf R yang sama. Pilih satu hasil pencerminan.',
+      ok: drawGlyphV1(44,38,1.0,0,true,false,0),
+      ds:[
+        drawGlyphV1(44,38,1.0,0,false,false,0),
+        drawGlyphV1(44,38,1.0,90,false,false,0),
+        drawGlyphV1(44,38,1.0,180,false,false,0),
+        drawGlyphV1(44,38,1.0,270,false,false,0)
+      ],
+      explain:'Satu opsi merupakan bayangan cermin horizontal dari huruf R, bukan hasil rotasi.'
+    },
+    { diff:'Sedang', prompt:'Empat bangun tersusun dari jumlah garis dalam genap (2 garis). Pilih gambar yang berbeda.',
+      ok:`<circle cx="44" cy="38" r="22" fill="#fff" stroke="${NAVY}" stroke-width="2"/><line x1="22" y1="38" x2="66" y2="38" stroke="${NAVY}" stroke-width="2"/><line x1="44" y1="16" x2="44" y2="60" stroke="${NAVY}" stroke-width="2"/><line x1="28" y1="22" x2="60" y2="54" stroke="${NAVY}" stroke-width="2"/>`,
+      ds:[
+        `<circle cx="44" cy="38" r="22" fill="#fff" stroke="${NAVY}" stroke-width="2"/><line x1="22" y1="38" x2="66" y2="38" stroke="${NAVY}" stroke-width="2"/><line x1="44" y1="16" x2="44" y2="60" stroke="${NAVY}" stroke-width="2"/>`,
+        `<rect x="22" y="16" width="44" height="44" fill="#fff" stroke="${NAVY}" stroke-width="2"/><line x1="22" y1="16" x2="66" y2="60" stroke="${NAVY}" stroke-width="2"/><line x1="66" y1="16" x2="22" y2="60" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="44,14 68,58 20,58" fill="#fff" stroke="${NAVY}" stroke-width="2"/><line x1="44" y1="14" x2="44" y2="58" stroke="${NAVY}" stroke-width="2"/><line x1="28" y1="42" x2="60" y2="42" stroke="${NAVY}" stroke-width="2"/>`,
+        `<rect x="22" y="16" width="44" height="44" fill="#fff" stroke="${NAVY}" stroke-width="2"/><line x1="44" y1="16" x2="44" y2="60" stroke="${NAVY}" stroke-width="2"/><line x1="22" y1="38" x2="66" y2="38" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Satu opsi memiliki 3 garis pembagi di dalam lingkaran, sedangkan keempat opsi lain hanya memiliki 2 garis.'
+    },
+    { diff:'Sulit', prompt:'Empat opsi memiliki jumlah titik sudut poligon GANJIL, satu GENAP. Pilih yang berbeda.',
+      ok:`<polygon points="${polyPts(44,38,22,6)}" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+      ds:[
+        `<polygon points="${polyPts(44,38,22,3)}" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,5)}" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,7)}" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,9)}" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Segi-3, segi-5, segi-7, dan segi-9 bersisi ganjil. Hanya segi-6 (heksagon) yang bersisi genap.'
+    }
+  ].forEach(sp => qs.push({
+    cat: 'Figural Classification (Klasifikasi Gambar)',
+    diff: sp.diff,
+    prompt: sp.prompt,
+    stimulus: `<svg width="340" height="44" viewBox="0 0 340 44" xmlns="http://www.w3.org/2000/svg"><text x="170" y="27" font-size="12.5" font-weight="600" fill="${SLATE}" text-anchor="middle">Bandingkan karakteristik kelima gambar A–E</text></svg>`,
+    correctSvg: optBox(sp.ok),
+    distractorSvgs: sp.ds.map(d => optBox(d)),
+    explain: sp.explain
+  }));
+
+  // 4. Figural Analogy (4 soal)
+  [
+    { diff:'Mudah', prompt:'Pada pasangan pertama, bentuk diputar 180° dan isinya menjadi warna emas. Lengkapi (?).',
+      stim:`<polygon points="44,24 66,64 22,64" fill="#fff" stroke="${NAVY}" stroke-width="2"/><text x="90" y="54" font-size="20" text-anchor="middle">→</text>
+            <polygon points="138,64 160,24 116,24" fill="${GOLD}" stroke="${NAVY}" stroke-width="2"/><text x="190" y="54" font-size="18" font-weight="700" fill="${GOLD}" text-anchor="middle">::</text>
+            <polygon points="242,24 268,62 216,62" fill="#fff" stroke="${NAVY}" stroke-width="2"/><circle cx="242" cy="48" r="5" fill="${NAVY}"/>
+            <text x="294" y="54" font-size="20" text-anchor="middle">→</text><text x="326" y="57" font-size="26" font-weight="700" fill="${GOLD}" text-anchor="middle">?</text>`,
+      ok:`<polygon points="44,58 70,20 18,20" fill="${GOLD}" stroke="${NAVY}" stroke-width="2"/><circle cx="44" cy="34" r="5" fill="${NAVY}"/>`,
+      ds:[
+        `<polygon points="44,20 70,58 18,58" fill="${GOLD}" stroke="${NAVY}" stroke-width="2"/><circle cx="44" cy="44" r="5" fill="${NAVY}"/>`,
+        `<polygon points="44,58 70,20 18,20" fill="#fff" stroke="${NAVY}" stroke-width="2"/><circle cx="44" cy="34" r="5" fill="${NAVY}"/>`,
+        `<polygon points="44,58 70,20 18,20" fill="${GOLD}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="44,58 70,20 18,20" fill="${NAVY}" stroke="${NAVY}" stroke-width="2"/><circle cx="44" cy="34" r="5" fill="${GOLD}"/>`
+      ],
+      explain:'Segitiga diputar 180° (puncak menghadap ke bawah) dan warna isinya berubah menjadi emas dengan titik navy ikut berputar ke atas.'
+    },
+    { diff:'Sedang', prompt:'Pada pasangan pertama, bentuk dicerminkan secara vertikal (kiri ↔ kanan). Terapkan pada pasangan kedua.',
+      stim:`${drawGlyphV1(44,48,0.95,0,false,false,0)}<text x="90" y="54" font-size="20" text-anchor="middle">→</text>${drawGlyphV1(138,48,0.95,0,true,false,0)}
+            <text x="190" y="54" font-size="18" font-weight="700" fill="${GOLD}" text-anchor="middle">::</text>
+            ${drawGlyphV1(242,48,0.95,0,false,false,2)}<text x="294" y="54" font-size="20" text-anchor="middle">→</text><text x="326" y="57" font-size="26" font-weight="700" fill="${GOLD}" text-anchor="middle">?</text>`,
+      ok: drawGlyphV1(44,38,0.9,0,true,false,2),
+      ds:[
+        drawGlyphV1(44,38,0.9,0,false,true,2),
+        drawGlyphV1(44,38,0.9,180,false,false,2),
+        drawGlyphV1(44,38,0.9,90,false,false,2),
+        drawGlyphV1(44,38,0.9,0,false,false,2)
+      ],
+      explain:'Pencerminan kiri-kanan memindahkan tiang bendera ke sisi kanan dan pita bendera menghadap ke kiri.'
+    },
+    { diff:'Sedang', prompt:'Pada pasangan pertama, jumlah sisi poligon bertambah +2. Pilih bangun untuk (?).',
+      stim:`<polygon points="${polyPts(43,48,22,3)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/><text x="90" y="54" font-size="20" text-anchor="middle">→</text>
+            <polygon points="${polyPts(138,48,22,5)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/><text x="190" y="54" font-size="18" font-weight="700" fill="${GOLD}" text-anchor="middle">::</text>
+            <polygon points="${polyPts(242,48,22,4,45)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/><text x="294" y="54" font-size="20" text-anchor="middle">→</text><text x="326" y="57" font-size="26" font-weight="700" fill="${GOLD}" text-anchor="middle">?</text>`,
+      ok:`<polygon points="${polyPts(44,38,22,6)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+      ds:[
+        `<polygon points="${polyPts(44,38,22,5)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,7)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,8)}" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,6)}" fill="#fff" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Segi-4 ditambah 2 sisi menjadi segi-6 (heksagon) dengan warna isi biru muda tetap sama.'
+    },
+    { diff:'Sulit', prompt:'Bangun dalam diperbesar keluar dan garis diagonal dihilangkan. Lengkapi pasangan kedua.',
+      stim:`<rect x="20" y="25" width="46" height="46" fill="none" stroke="${NAVY}" stroke-width="2"/><line x1="20" y1="25" x2="66" y2="71" stroke="${NAVY}" stroke-width="1.4"/><circle cx="43" cy="48" r="12" fill="${NAVY}"/>
+            <text x="90" y="54" font-size="20" text-anchor="middle">→</text>
+            <circle cx="138" cy="48" r="24" fill="none" stroke="${NAVY}" stroke-width="2"/><rect x="128" y="38" width="20" height="20" fill="${NAVY}"/>
+            <text x="190" y="54" font-size="18" font-weight="700" fill="${GOLD}" text-anchor="middle">::</text>
+            <circle cx="242" cy="48" r="24" fill="none" stroke="${NAVY}" stroke-width="2"/><line x1="218" y1="48" x2="266" y2="48" stroke="${NAVY}" stroke-width="1.4"/><polygon points="242,35 254,57 230,57" fill="${NAVY}"/>
+            <text x="294" y="54" font-size="20" text-anchor="middle">→</text><text x="326" y="57" font-size="26" font-weight="700" fill="${GOLD}" text-anchor="middle">?</text>`,
+      ok:`<polygon points="44,14 68,58 20,58" fill="none" stroke="${NAVY}" stroke-width="2"/><circle cx="44" cy="44" r="9" fill="${NAVY}"/>`,
+      ds:[
+        `<polygon points="44,14 68,58 20,58" fill="${NAVY}"/><circle cx="44" cy="44" r="9" fill="#fff"/>`,
+        `<circle cx="44" cy="38" r="22" fill="none" stroke="${NAVY}" stroke-width="2"/><polygon points="44,26 55,46 33,46" fill="${NAVY}"/>`,
+        `<polygon points="44,14 68,58 20,58" fill="none" stroke="${NAVY}" stroke-width="2"/><line x1="20" y1="58" x2="68" y2="58" stroke="${NAVY}"/><circle cx="44" cy="44" r="9" fill="none" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="44,14 68,58 20,58" fill="none" stroke="${NAVY}" stroke-width="2"/><rect x="36" y="36" width="16" height="16" fill="${NAVY}"/>`
+      ],
+      explain:'Segitiga di dalam keluar menjadi bingkai putih besar, dan lingkaran di luar masuk menjadi lingkaran solid kecil.'
+    }
+  ].forEach(sp => qs.push({
+    cat: 'Figural Analogy (Analogi Gambar)',
+    diff: sp.diff,
+    prompt: sp.prompt,
+    stimulus: `<svg width="356" height="96" viewBox="0 0 356 96" xmlns="http://www.w3.org/2000/svg">${sp.stim}</svg>`,
+    correctSvg: optBox(sp.ok),
+    distractorSvgs: sp.ds.map(d => optBox(d)),
+    explain: sp.explain
+  }));
+
+  // 5. Spatial Rotation (4 soal)
+  [
+    { id:0, ans:90, label:'90° CW', diff:'Mudah' },
+    { id:1, ans:180, label:'180°', diff:'Sedang' },
+    { id:2, ans:270, label:'90° CCW', diff:'Sedang' },
+    { id:3, ans:270, label:'270° CW', diff:'Sulit' }
+  ].forEach(sp => qs.push({
+    cat: 'Spatial Rotation (Rotasi Spasial)',
+    diff: sp.diff,
+    prompt: `Jika objek berikut diputar ${sp.label} tanpa dicerminkan, manakah hasil rotasi yang tepat?`,
+    stimulus: `<svg width="160" height="96" viewBox="0 0 160 96" xmlns="http://www.w3.org/2000/svg"><rect x="38" y="6" width="84" height="84" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="1.4"/>${drawGlyphV1(80,48,1.25,0,false,false,sp.id)}</svg>`,
+    correctSvg: optBox(drawGlyphV1(44,38,0.95,sp.ans,false,false,sp.id)),
+    distractorSvgs: [
+      optBox(drawGlyphV1(44,38,0.95,sp.ans,true,false,sp.id)),
+      optBox(drawGlyphV1(44,38,0.95,(sp.ans+90)%360,false,false,sp.id)),
+      optBox(drawGlyphV1(44,38,0.95,(sp.ans+180)%360,false,false,sp.id)),
+      optBox(drawGlyphV1(44,38,0.95,sp.ans,false,true,sp.id))
+    ],
+    explain: `Rotasi ${sp.label} mempertahankan orientasi relatif semua elemen objek.`
+  }));
+
+  // 6. Mirror Reflection (4 soal)
+  [
+    { id:0, axis:'v', label:'VERTIKAL (kiri ↔ kanan)', diff:'Mudah' },
+    { id:1, axis:'h', label:'HORIZONTAL (atas ↔ bawah)', diff:'Sedang' },
+    { id:2, axis:'v', label:'VERTIKAL (kiri ↔ kanan)', diff:'Sedang' },
+    { id:3, axis:'h', label:'HORIZONTAL (atas ↔ bawah)', diff:'Sulit' }
+  ].forEach(sp => {
+    const ln = sp.axis==='v'
+      ? `<line x1="132" y1="8" x2="132" y2="88" stroke="${GOLD}" stroke-width="2.2" stroke-dasharray="5,3"/>`
+      : `<line x1="20" y1="88" x2="140" y2="88" stroke="${GOLD}" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+    qs.push({
+      cat: 'Mirror Reflection (Pencerminan)',
+      diff: sp.diff,
+      prompt: `Tentukan bayangan objek berikut apabila dicerminkan terhadap sumbu ${sp.label}.`,
+      stimulus: `<svg width="160" height="98" viewBox="0 0 160 98" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="6" width="84" height="78" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="1.4"/>${drawGlyphV1(76,45,1.18,0,false,false,sp.id)}${ln}</svg>`,
+      correctSvg: optBox(drawGlyphV1(44,38,0.95,0,sp.axis==='v',sp.axis==='h',sp.id)),
+      distractorSvgs: [
+        optBox(drawGlyphV1(44,38,0.95,0,sp.axis==='h',sp.axis==='v',sp.id)),
+        optBox(drawGlyphV1(44,38,0.95,180,false,false,sp.id)),
+        optBox(drawGlyphV1(44,38,0.95,90,false,false,sp.id)),
+        optBox(drawGlyphV1(44,38,0.95,0,false,false,sp.id))
+      ],
+      explain: `Pencerminan ${sp.label} membalik posisi fitur secara simetris terhadap garis cermin emas.`
+    });
+  });
+
+  // 7. Paper Folding and Cutting (4 soal)
+  [
+    { diff:'Mudah', hx:226, hy:64, prompt:'Kertas dilipat ke kanan lalu ke bawah. Sudut KIRI ATAS (pusat lipatan) dilubangi. Pilih hasil saat dibuka.',
+      ok:`<circle cx="44" cy="38" r="4" fill="${NAVY}"/>`,
+      ds:[
+        `<circle cx="34" cy="28" r="3.5" fill="${NAVY}"/><circle cx="54" cy="28" r="3.5" fill="${NAVY}"/><circle cx="34" cy="48" r="3.5" fill="${NAVY}"/><circle cx="54" cy="48" r="3.5" fill="${NAVY}"/>`,
+        `<circle cx="26" cy="20" r="3.5" fill="${NAVY}"/><circle cx="62" cy="20" r="3.5" fill="${NAVY}"/><circle cx="26" cy="56" r="3.5" fill="${NAVY}"/><circle cx="62" cy="56" r="3.5" fill="${NAVY}"/>`,
+        `<circle cx="44" cy="22" r="3.5" fill="${NAVY}"/><circle cx="44" cy="54" r="3.5" fill="${NAVY}"/>`,
+        `<circle cx="28" cy="38" r="3.5" fill="${NAVY}"/><circle cx="60" cy="38" r="3.5" fill="${NAVY}"/>`
+      ],
+      explain:'Sudut kiri atas adalah pusat kertas asli sehingga hanya membentuk 1 lubang tepat di tengah.'
+    },
+    { diff:'Sedang', hx:238, hy:76, prompt:'Kertas dilipat ke kanan lalu ke bawah. Bagian TENGAH kuadran dilubangi. Pilih pola lubangnya.',
+      ok:`<circle cx="32" cy="26" r="3.6" fill="${NAVY}"/><circle cx="56" cy="26" r="3.6" fill="${NAVY}"/><circle cx="32" cy="50" r="3.6" fill="${NAVY}"/><circle cx="56" cy="50" r="3.6" fill="${NAVY}"/>`,
+      ds:[
+        `<circle cx="44" cy="22" r="3.6" fill="${NAVY}"/><circle cx="44" cy="54" r="3.6" fill="${NAVY}"/><circle cx="28" cy="38" r="3.6" fill="${NAVY}"/><circle cx="60" cy="38" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="26" cy="20" r="3.6" fill="${NAVY}"/><circle cx="62" cy="20" r="3.6" fill="${NAVY}"/><circle cx="26" cy="56" r="3.6" fill="${NAVY}"/><circle cx="62" cy="56" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="32" cy="26" r="3.6" fill="${NAVY}"/><circle cx="56" cy="50" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="44" cy="38" r="4" fill="${NAVY}"/>`
+      ],
+      explain:'Lubang di tengah kuadran terduplikasi simetris membentuk formasi 2×2.'
+    },
+    { diff:'Sedang', hx:246, hy:88, prompt:'Kertas dilipat ke kanan lalu ke bawah. Sudut KANAN BAWAH dilubangi. Pilih pola saat dibuka.',
+      ok:`<circle cx="26" cy="20" r="3.6" fill="${NAVY}"/><circle cx="62" cy="20" r="3.6" fill="${NAVY}"/><circle cx="26" cy="56" r="3.6" fill="${NAVY}"/><circle cx="62" cy="56" r="3.6" fill="${NAVY}"/>`,
+      ds:[
+        `<circle cx="32" cy="26" r="3.6" fill="${NAVY}"/><circle cx="56" cy="26" r="3.6" fill="${NAVY}"/><circle cx="32" cy="50" r="3.6" fill="${NAVY}"/><circle cx="56" cy="50" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="44" cy="22" r="3.6" fill="${NAVY}"/><circle cx="44" cy="54" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="26" cy="38" r="3.6" fill="${NAVY}"/><circle cx="62" cy="38" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="44" cy="38" r="4" fill="${NAVY}"/>`
+      ],
+      explain:'Sudut kanan bawah adalah pertemuan 4 sudut luar kertas sehingga terbuka di keempat pojok.'
+    },
+    { diff:'Sulit', hx:224, hy:88, prompt:'Kertas dilipat ke kanan lalu ke bawah. Tepi KIRI BAWAH kuadran dilubangi. Pilih hasil saat dibuka penuh.',
+      ok:`<circle cx="44" cy="20" r="3.6" fill="${NAVY}"/><circle cx="44" cy="56" r="3.6" fill="${NAVY}"/>`,
+      ds:[
+        `<circle cx="26" cy="38" r="3.6" fill="${NAVY}"/><circle cx="62" cy="38" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="44" cy="28" r="3.6" fill="${NAVY}"/><circle cx="44" cy="48" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="26" cy="20" r="3.6" fill="${NAVY}"/><circle cx="62" cy="20" r="3.6" fill="${NAVY}"/><circle cx="26" cy="56" r="3.6" fill="${NAVY}"/><circle cx="62" cy="56" r="3.6" fill="${NAVY}"/>`,
+        `<circle cx="44" cy="38" r="4" fill="${NAVY}"/>`
+      ],
+      explain:'Lubang tepat di lipatan vertikal tepi bawah menghasilkan 2 lubang berhadapan di tengah atas dan tengah bawah.'
+    }
+  ].forEach(sp => {
+    const stim = `<svg width="330" height="114" viewBox="0 0 330 114" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="18" width="72" height="72" fill="${TINT}" stroke="${NAVY}" stroke-width="1.6"/>
+      <line x1="54" y1="18" x2="54" y2="90" stroke="${NAVY}" stroke-dasharray="4,3"/>
+      <text x="110" y="60" font-size="16" fill="${NAVY}">→</text>
+      <rect x="132" y="18" width="36" height="72" fill="${TINT}" stroke="${NAVY}" stroke-width="1.6"/>
+      <line x1="132" y1="54" x2="168" y2="54" stroke="${NAVY}" stroke-dasharray="4,3"/>
+      <text x="188" y="60" font-size="16" fill="${NAVY}">→</text>
+      <rect x="216" y="54" width="36" height="36" fill="${WARM}" stroke="${NAVY}" stroke-width="1.6"/>
+      <circle cx="${sp.hx}" cy="${sp.hy}" r="4.5" fill="${NAVY}"/>
+    </svg>`;
+    const paper = `<rect x="20" y="14" width="48" height="48" fill="${TINT}" stroke="${NAVY}" stroke-width="1.6"/>`;
+    qs.push({
+      cat: 'Paper Folding and Cutting (Lipat & Potong)',
+      diff: sp.diff,
+      prompt: sp.prompt,
+      stimulus: stim,
+      correctSvg: optBox(paper + sp.ok),
+      distractorSvgs: sp.ds.map(d => optBox(paper + d)),
+      explain: sp.explain
+    });
+  });
+
+  // 8. Spatial Assembly (4 soal)
+  [
+    { diff:'Mudah', prompt:'Dua persegi identik digabungkan bersisian. Manakah bangun datar yang terbentuk?',
+      stim:`<rect x="30" y="24" width="46" height="46" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/><text x="108" y="54" font-size="20" text-anchor="middle">+</text><rect x="140" y="24" width="46" height="46" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+      ok:`<rect x="14" y="22" width="60" height="32" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/><line x1="44" y1="22" x2="44" y2="54" stroke="${SLATE}" stroke-dasharray="3,2"/>`,
+      ds:[
+        `<rect x="22" y="16" width="44" height="44" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="44,14 68,58 20,58" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="22,20 66,20 56,56 12,56" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="44,14 68,38 44,62 20,38" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Dua persegi bersisian membentuk Persegi Panjang dengan rasio panjang:lebar = 2:1.'
+    },
+    { diff:'Sedang', prompt:'Dua segitiga siku-siku identik digabung pada alas tegaknya membentuk segitiga sama kaki. Pilih hasilnya.',
+      stim:`<polygon points="32,72 68,72 68,24" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/><text x="108" y="54" font-size="20" text-anchor="middle">+</text><polygon points="140,72 176,72 140,24" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+      ok:`<polygon points="44,14 70,58 18,58" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/><line x1="44" y1="14" x2="44" y2="58" stroke="${SLATE}" stroke-dasharray="3,2"/>`,
+      ds:[
+        `<rect x="20" y="20" width="48" height="36" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="44,12 68,38 44,64 20,38" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="22,20 66,20 56,56 12,56" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="24,18 64,18 54,56 24,56" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Kedua sisi tegak yang bertemu membentuk garis tinggi segitiga sama kaki.'
+    },
+    { diff:'Sedang', prompt:'Dua potongan setengah lingkaran identik dirapatkan pada garis diameternya. Pilih bangun yang terbentuk.',
+      stim:`<path d="M 32 52 A 24 24 0 0 1 80 52 Z" fill="${TINT}" stroke="${NAVY}" stroke-width="2"/><text x="114" y="54" font-size="20" text-anchor="middle">+</text><path d="M 148 44 A 24 24 0 0 0 196 44 Z" fill="${WARM}" stroke="${NAVY}" stroke-width="2"/>`,
+      ok:`<circle cx="44" cy="38" r="22" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/><line x1="22" y1="38" x2="66" y2="38" stroke="${SLATE}" stroke-dasharray="3,2"/>`,
+      ds:[
+        `<rect x="16" y="22" width="56" height="32" rx="16" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<ellipse cx="44" cy="38" rx="28" ry="14" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<rect x="22" y="16" width="44" height="44" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`,
+        `<polygon points="${polyPts(44,38,22,8)}" fill="#e2e8f0" stroke="${NAVY}" stroke-width="2"/>`
+      ],
+      explain:'Dua setengah lingkaran yang bertemu pada diameternya membentuk satu lingkaran penuh.'
+    },
+    { diff:'Sulit', prompt:'Dua blok sudah mengisi grid 3×3 berikut. Pilih potongan ke-3 yang tepat mengisi sisa ruang kosong.',
+      stim:`<svg width="160" height="104" viewBox="0 0 160 104" xmlns="http://www.w3.org/2000/svg">
+        <rect x="38" y="10" width="28" height="28" fill="${NAVY}" stroke="#fff"/><rect x="66" y="10" width="28" height="28" fill="${NAVY}" stroke="#fff"/>
+        <rect x="94" y="10" width="28" height="28" fill="${NAVY}" stroke="#fff"/><rect x="38" y="38" width="28" height="28" fill="${GOLD}" stroke="#fff"/>
+        <rect x="38" y="66" width="28" height="28" fill="${GOLD}" stroke="#fff"/><rect x="66" y="38" width="28" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+        <rect x="94" y="38" width="28" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3,2"/><rect x="66" y="66" width="28" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+        <rect x="94" y="66" width="28" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+      </svg>`,
+      ok:`<rect x="28" y="22" width="32" height="32" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8"/><line x1="44" y1="22" x2="44" y2="54" stroke="${NAVY}" stroke-width="1.2"/><line x1="28" y1="38" x2="60" y2="38" stroke="${NAVY}" stroke-width="1.2"/>`,
+      ds:[
+        `<rect x="20" y="30" width="48" height="16" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8"/>`,
+        `<path d="M 28 22 L 44 22 L 44 38 L 60 38 L 60 54 L 28 54 Z" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8"/>`,
+        `<rect x="20" y="22" width="48" height="32" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8"/>`,
+        `<path d="M 28 22 L 60 22 L 60 38 L 44 38 L 44 54 L 28 54 Z" fill="${TINT}" stroke="${NAVY}" stroke-width="1.8"/>`
+      ],
+      explain:'Ruang kosong di kanan bawah tepat berukuran 2×2 petak (persegi).'
+    }
+  ].forEach(sp => qs.push({
+    cat: 'Spatial Assembly (Penyusunan Bentuk)',
+    diff: sp.diff,
+    prompt: sp.prompt,
+    stimulus: sp.stim.startsWith('<svg') ? sp.stim : `<svg width="240" height="94" viewBox="0 0 240 94" xmlns="http://www.w3.org/2000/svg">${sp.stim}</svg>`,
+    correctSvg: optBox(sp.ok),
+    distractorSvgs: sp.ds.map(d => optBox(d)),
+    explain: sp.explain
+  }));
+
+  // 9. Cube and Dice Reasoning (4 soal)
+  [
+    { diff:'Mudah', faces:['A','B','C','D','E','F'], target:'B', ans:'D', ds:['A','C','E','F'], explain:'Pada deretan horizontal B–C–D–E, huruf B berselang satu dari D sehingga B berhadapan dengan D.' },
+    { diff:'Sedang', faces:['C','A','B','F','D','E'], target:'B', ans:'D', ds:['A','C','E','F'], explain:'Pada deretan horizontal A–B–F–D, huruf B berselang satu dari D.' },
+    { diff:'Sedang', faces:['E','B','C','D','A','F'], target:'E', ans:'F', ds:['A','B','C','D'], explain:'Sayap atas (E) dan sayap bawah (F) selalu saling berhadapan ketika kubus ditutup.' },
+    { diff:'Sulit', faces:['D','F','A','C','E','B'], target:'A', ans:'E', ds:['B','C','D','F'], explain:'Pada deretan horizontal F–A–C–E, huruf A berselang satu dari E.' }
+  ].forEach(sp => {
+    const pos = [[115,34],[69,80],[115,80],[161,80],[207,80],[115,126]];
+    let inner = '';
+    pos.forEach(([x,y],i)=>{
+      inner += `<rect x="${x-23}" y="${y-23}" width="46" height="46" fill="${sp.faces[i]===sp.target?WARM:'#fff'}" stroke="${NAVY}" stroke-width="1.8"/>`;
+      inner += drawFaceSym(sp.faces[i], x, y, 20);
+    });
+    qs.push({
+      cat: 'Cube and Dice Reasoning (Kubus & Dadu)',
+      diff: sp.diff,
+      prompt: `Jika jaring-jaring kubus berikut dilipat tertutup, huruf manakah yang BERHADAPAN langsung dengan huruf ${sp.target}?`,
+      stimulus: `<svg width="276" height="160" viewBox="0 0 276 160" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`,
+      correctSvg: optBox(`<rect x="22" y="16" width="44" height="44" fill="#fff" stroke="${NAVY}" stroke-width="1.6"/>${drawFaceSym(sp.ans,44,38,22)}`),
+      distractorSvgs: sp.ds.map(d => optBox(`<rect x="22" y="16" width="44" height="44" fill="#fff" stroke="${NAVY}" stroke-width="1.6"/>${drawFaceSym(d,44,38,22)}`)),
+      explain: sp.explain
+    });
+  });
+
+  // 10. Shape Transformation (4 soal)
+  [
+    { diff:'Mudah', a:['T','B','H'], b:['L','R'], op:'union', prompt:'Aturan UNION (+): gabungkan seluruh segmen dari gambar pertama dan kedua.', explain:'{T,B,H} ∪ {L,R} = {T,B,H,L,R}.' },
+    { diff:'Sedang', a:['T','L','B','D1'], b:['T','R','B','D2'], op:'and', prompt:'Aturan IRISAN (∩): sisakan HANYA segmen yang muncul di kedua gambar.', explain:'Segmen yang sama hanyalah T dan B.' },
+    { diff:'Sedang', a:['T','B','L','R','V'], b:['T','V','H'], op:'sub', prompt:'Aturan KURANG (−): kurangkan segmen gambar kedua dari gambar pertama.', explain:'{T,B,L,R,V} − {T,V,H} = {B,L,R}.' },
+    { diff:'Sulit', a:['T','L'], b:['B','R'], op:'rotUnion', prompt:'Putar gambar A 90° CW lalu lakukan UNION dengan gambar B.', explain:'A={T,L} diputar 90° CW menjadi {R,T}. Di-UNION dengan {B,R} menghasilkan {T,R,B}.' }
+  ].forEach(sp => {
+    let ans = [];
+    if (sp.op==='union') ans = Array.from(new Set([...sp.a,...sp.b]));
+    if (sp.op==='and') ans = sp.a.filter(x=>sp.b.includes(x));
+    if (sp.op==='sub') ans = sp.a.filter(x=>!sp.b.includes(x));
+    if (sp.op==='rotUnion'){
+      const m = {T:'R',R:'B',B:'L',L:'T',H:'V',V:'H',D1:'D2',D2:'D1'};
+      ans = Array.from(new Set([...sp.a.map(x=>m[x]),...sp.b]));
+    }
+    const sym = sp.op==='and'?'∩':(sp.op==='sub'?'−':'+');
+    const stim = `<svg width="256" height="86" viewBox="0 0 256 86" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="13" width="58" height="58" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="1.4"/>${drawSegs(sp.a,28,23,38)}
+      <text x="104" y="50" font-size="22" font-weight="700" fill="${GOLD}" text-anchor="middle">${sym}</text>
+      <rect x="130" y="13" width="58" height="58" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="1.4"/>${drawSegs(sp.b,140,23,38)}
+      <text x="218" y="50" font-size="22" font-weight="700" fill="${NAVY}" text-anchor="middle">= ?</text>
+    </svg>`;
+    const keys = Object.keys(SEGS);
+    const ds = [];
+    while (ds.length < 4){
+      const c = ans.slice();
+      const fk = keys[Math.floor(rng()*keys.length)];
+      const i = c.indexOf(fk);
+      if (i>=0 && c.length>1) c.splice(i,1); else c.push(fk);
+      if (!eqList(c,ans) && !ds.some(d=>eqList(d,c))) ds.push(c);
+    }
+    qs.push({
+      cat: 'Shape Transformation (Transformasi Gambar)',
+      diff: sp.diff,
+      prompt: sp.prompt,
+      stimulus: stim,
+      correctSvg: optBox(drawSegs(ans, 25, 19, 38)),
+      distractorSvgs: ds.map(d => optBox(drawSegs(d, 25, 19, 38))),
+      explain: sp.explain
+    });
+  });
+
+  // 11. Embedded Figures (4 soal)
+  [
+    { diff:'Mudah', p:`<path d="M 18 52 L 18 20 L 50 20" fill="none" stroke="${NAVY}" stroke-width="3"/>`, explain:'Sudut siku-siku menghadap kanan bawah (┌) terdapat persis pada satu opsi.' },
+    { diff:'Sedang', p:`<path d="M 18 20 L 34 50 L 50 20" fill="none" stroke="${NAVY}" stroke-width="3"/>`, explain:'Bentuk huruf V tegak dengan proporsi yang sama hanya terdapat pada satu opsi.' },
+    { diff:'Sedang', p:`<path d="M 18 20 L 50 20 L 18 50 L 50 50" fill="none" stroke="${NAVY}" stroke-width="2.8"/>`, explain:'Bentuk huruf Z utuh tanpa rotasi hanya muncul pada satu opsi.' },
+    { diff:'Sulit', p:`<path d="M 20 18 L 20 52 L 50 35 Z" fill="none" stroke="${NAVY}" stroke-width="2.8"/>`, explain:'Segitiga mengarah ke kanan dengan sisi tegak di kiri hanya termuat utuh pada satu opsi.' }
+  ].forEach(sp => {
+    const stim = `<svg width="180" height="82" viewBox="0 0 180 82" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="6" width="70" height="70" rx="4" fill="${WARM}" stroke="${GOLD}" stroke-width="1.8"/><g transform="translate(55,6)">${sp.p}</g></svg>`;
+    const bg = `<rect x="14" y="10" width="60" height="56" fill="#fff" stroke="#cbd5e1"/><line x1="14" y1="38" x2="74" y2="38" stroke="#cbd5e1"/><line x1="44" y1="10" x2="44" y2="66" stroke="#cbd5e1"/>`;
+    qs.push({
+      cat: 'Embedded Figures (Gambar Tersembunyi)',
+      diff: sp.diff,
+      prompt: 'Pilih komposisi A–E yang memuat bentuk target di atas secara persis (tanpa rotasi maupun pencerminan).',
+      stimulus: stim,
+      correctSvg: optBox(bg + `<g transform="translate(10,4) scale(0.95)">${sp.p}</g>`),
+      distractorSvgs: [
+        optBox(bg + `<g transform="translate(10,4) scale(-0.95,0.95) translate(-68,0)">${sp.p}</g>`),
+        optBox(bg + `<g transform="translate(10,4) scale(0.95,-0.95) translate(0,-68)">${sp.p}</g>`),
+        optBox(bg + `<rect x="24" y="20" width="40" height="36" fill="none" stroke="${NAVY}" stroke-width="2"/>`),
+        optBox(bg + `<line x1="18" y1="14" x2="70" y2="62" stroke="${NAVY}" stroke-width="2"/><line x1="70" y1="14" x2="18" y2="62" stroke="${NAVY}" stroke-width="2"/>`)
+      ],
+      explain: sp.explain
+    });
+  });
+
+  // 12. Spatial Counting & Visualization (4 soal)
+  [
+    { diff:'Mudah', h:[[2,1],[2,1]], explain:'Jumlah per kolom: 2 + 1 + 2 + 1 = 6 kubus satuan.' },
+    { diff:'Sedang', h:[[3,2,1],[1,0,0]], explain:'Jumlah per kolom: 3 + 2 + 1 + 1 = 7 kubus satuan.' },
+    { diff:'Sedang', h:[[3,2],[2,2]], explain:'Jumlah per kolom: 3 + 2 + 2 + 2 = 9 kubus satuan.' },
+    { diff:'Sulit', h:[[4,2,1],[2,1,0]], explain:'Jumlah per kolom: 4 + 2 + 1 + 2 + 1 = 10 kubus satuan.' }
+  ].forEach(sp => {
+    const { svg, total } = voxelStack(sp.h, 130, 108, 16.5);
+    const numSvg = (n) => optBox(`<rect x="18" y="13" width="52" height="50" rx="4" fill="#fff" stroke="${NAVY}" stroke-width="1.6"/><text x="44" y="46" font-size="22" font-weight="700" text-anchor="middle" fill="${NAVY}">${n}</text>`);
+    qs.push({
+      cat: 'Spatial Counting & Visualization (Penghitungan Spasial)',
+      diff: sp.diff,
+      prompt: 'Hitung seluruh kubus satuan pada tumpukan 3D berikut (tidak ada rongga tersembunyi).',
+      stimulus: `<svg width="260" height="166" viewBox="0 0 260 166" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`,
+      correctSvg: numSvg(total),
+      distractorSvgs: [total-2, total-1, total+1, total+2].map(numSvg),
+      explain: sp.explain
+    });
+  });
+
+  return qs;
+}
+
+function buildBalancedExam() {
+  const raw = shuffle(buildRawBank());
+  const keys = ['A','B','C','D','E'];
+  const keyPool = shuffle([
+    ...Array(10).fill('A'),
+    ...Array(10).fill('B'),
+    ...Array(10).fill('C'),
+    ...Array(10).fill('D'),
+    ...Array(10).fill('E')
+  ]);
+  return raw.map((q, idx) => {
+    const ans = keyPool[idx];
+    const ansIdx = keys.indexOf(ans);
+    const dists = shuffle(q.distractorSvgs);
+    let dp = 0;
+    const options = keys.map((k, ki) => ({ key: k, svg: ki === ansIdx ? q.correctSvg : dists[dp++] }));
+    return { id: idx + 1, cat: q.cat, diff: q.diff, prompt: q.prompt, stimulus: q.stimulus, options, ans, explain: q.explain };
+  });
+}
+
+// =====================================================================
+// STATE & INTERAKSI
+// =====================================================================
+const QUESTIONS = buildBalancedExam();
+let current = 0;
+let answers = {};
+let timerSec = 60 * 60;
+let timerId = null;
+const sessionId = 'V1-' + Date.now().toString(36).toUpperCase();
+let examStartTime = null;
+
+function startExam() {
+  const input = document.getElementById('namaSiswa');
+  const err = document.getElementById('loginErr');
+  if (!input.value.trim()) { err.classList.remove('hidden'); input.focus(); return; }
+  err.classList.add('hidden');
+  examStartTime = new Date();
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  buildNav();
+  renderQ(0);
+  timerId = setInterval(() => {
+    timerSec--;
+    const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const s = String(timerSec % 60).padStart(2, '0');
+    const el = document.getElementById('timerDisplay');
+    el.textContent = `${m}:${s}`;
+    if (timerSec <= 300) el.classList.add('warn');
+    if (timerSec <= 0) { clearInterval(timerId); finishExam(); }
+  }, 1000);
+}
+
+function buildNav() {
+  const g = document.getElementById('navGrid');
+  g.innerHTML = '';
+  QUESTIONS.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-btn';
+    b.textContent = i + 1;
+    b.id = `nav-${i}`;
+    b.onclick = () => renderQ(i);
+    g.appendChild(b);
+  });
+}
+
+function updateNav() {
+  let done = 0;
+  QUESTIONS.forEach((_, i) => {
+    const b = document.getElementById(`nav-${i}`);
+    b.className = 'nav-btn';
+    if (answers[i]) { b.classList.add('answered'); done++; }
+    if (i === current) b.classList.add('active');
+  });
+  document.getElementById('progressText').textContent = `Terjawab: ${done} / ${QUESTIONS.length}`;
+}
+
+function renderQ(idx) {
+  current = idx;
+  const q = QUESTIONS[idx];
+  document.getElementById('qNumLabel').textContent = `Soal ${idx + 1} / ${QUESTIONS.length}`;
+  document.getElementById('qCatLabel').textContent = q.cat;
+  document.getElementById('qDiffLabel').textContent = q.diff;
+  document.getElementById('qPrompt').textContent = q.prompt;
+  document.getElementById('qStimulus').innerHTML = q.stimulus;
+
+  const wrap = document.getElementById('qOptions');
+  wrap.innerHTML = '';
+  q.options.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-card' + (answers[idx] === o.key ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-key">${o.key}</span>${o.svg}`;
+    btn.onclick = () => pick(idx, o.key);
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').disabled = (idx === 0);
+  document.getElementById('nextBtn').textContent = (idx === QUESTIONS.length - 1) ? 'Selesai' : 'Berikutnya';
+  updateNav();
+}
+
+function pick(idx, key) {
+  answers[idx] = key;
+  renderQ(idx);
+  if (document.getElementById('autonextToggle').checked && idx < QUESTIONS.length - 1) {
+    setTimeout(() => renderQ(idx + 1), 240);
+  }
+}
+
+function prevQ() { if (current > 0) renderQ(current - 1); }
+function nextQ() { if (current < QUESTIONS.length - 1) renderQ(current + 1); else openConfirm(); }
+
+function openConfirm() {
+  const done = Object.keys(answers).length;
+  const left = QUESTIONS.length - done;
+  document.getElementById('confirmMsg').textContent = left > 0
+    ? `Terjawab ${done} dari ${QUESTIONS.length} soal (${left} soal masih kosong). Akhiri tes dan lihat hasil?`
+    : `Seluruh ${QUESTIONS.length} soal telah terjawab. Akhiri tes dan lihat hasil?`;
+  document.getElementById('confirmModal').classList.remove('hidden');
+}
+function closeConfirm() { document.getElementById('confirmModal').classList.add('hidden'); }
+function confirmSubmit() { closeConfirm(); finishExam(); }
+
+function finishExam() {
+  clearInterval(timerId);
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const namaSiswa = document.getElementById('namaSiswa').value.trim();
+  let benar = 0, salah = 0, kosong = 0;
+  const rekapPerSubtes = {};
+  const rev = document.getElementById('reviewList');
+  rev.innerHTML = '';
+
+  QUESTIONS.forEach((q, idx) => {
+    const pickKey = answers[idx];
+    const ok = (pickKey === q.ans);
+    if (!pickKey) kosong++; else if (ok) benar++; else salah++;
+    if (!rekapPerSubtes[q.cat]) rekapPerSubtes[q.cat] = { benar: 0, total: 0 };
+    rekapPerSubtes[q.cat].total++;
+    if (ok) rekapPerSubtes[q.cat].benar++;
+
+    const optsHtml = q.options.map(o => {
+      let c = 'rev-opt';
+      if (o.key === q.ans) c += ' key';
+      else if (o.key === pickKey && !ok) c += ' wrong';
+      return `<div class="${c}"><div>${o.key}${o.key === q.ans ? ' ✓' : ''}</div>${o.svg}</div>`;
+    }).join('');
+
+    const card = document.createElement('div');
+    card.className = 'rev-card ' + (ok ? 'ok' : 'no');
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px; font-size:0.88rem;">
+        <strong>Soal ${idx + 1} — ${q.cat} (${q.diff})</strong>
+        <span class="${ok ? 'ok-txt' : 'no-txt'}">${ok ? 'BENAR' : (pickKey ? 'SALAH' : 'KOSONG')}</span>
+      </div>
+      <div style="font-size:0.93rem; margin-bottom:8px;">${q.prompt}</div>
+      <div class="stim-box" style="padding:10px;">${q.stimulus}</div>
+      <div class="rev-opts">${optsHtml}</div>
+      <div style="font-size:0.86rem;">Jawaban Anda: <strong>${pickKey || '-'}</strong> | Kunci: <strong>${q.ans}</strong></div>
+      <div class="rev-exp"><strong>Pembahasan:</strong> ${q.explain}</div>`;
+    rev.appendChild(card);
+  });
+
+  const skorTotal = benar * 2;
+  document.getElementById('resName').textContent = namaSiswa;
+  document.getElementById('resScore').textContent = skorTotal;
+  document.getElementById('resFrac').textContent = `${benar} / ${QUESTIONS.length}`;
+  document.getElementById('resStats').textContent = `Benar: ${benar} | Salah: ${salah} | Kosong: ${kosong}`;
+
+  const tb = document.getElementById('recapBody');
+  tb.innerHTML = '';
+  Object.keys(rekapPerSubtes).sort().forEach(k => {
+    const s = rekapPerSubtes[k];
+    tb.innerHTML += `<tr><td>${k}</td><td class="c">${s.benar}</td><td class="c">${s.total}</td></tr>`;
+  });
+
+  const endTime = new Date();
+  const startTime = examStartTime || endTime;
+  const durasiDetik = Math.max(0, Math.round((endTime - startTime) / 1000));
+  const durasiMenit = Math.floor(durasiDetik / 60);
+  const durasiSisaDetik = durasiDetik % 60;
+  const durasiStr = `${durasiMenit}m ${durasiSisaDetik}s`;
+  const tanggalStr = endTime.toLocaleDateString('id-ID', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const waktuMulaiStr = startTime.toLocaleTimeString('id-ID', { hour12: false });
+  const waktuSelesaiStr = endTime.toLocaleTimeString('id-ID', { hour12: false });
+
+  submitToGAS({
+    SessionID: sessionId,
+    sessionId,
+    NamaSiswa: namaSiswa,
+    namaSiswa,
+    Program: 'FIGURAL',
+    program: 'FIGURAL',
+    NamaTryout: 'VIGURAL 1',
+    namaTryout: 'VIGURAL 1',
+    Tanggal: tanggalStr,
+    tanggal: tanggalStr,
+    WaktuMulai: waktuMulaiStr,
+    waktuMulai: waktuMulaiStr,
+    WaktuSelesai: waktuSelesaiStr,
+    waktuSelesai: waktuSelesaiStr,
+    Durasi: durasiStr,
+    durasi: durasiStr,
+    Kecerdasan: skorTotal,
+    kecerdasan: skorTotal,
+    NilaiAkhir: skorTotal,
+    nilaiAkhir: skorTotal,
+    benar,
+    salah,
+    kosong,
+    sectionScores: rekapPerSubtes,
+    rekapPerSubtes,
+    timestamp: endTime.toISOString()
+  });
+}
+</script>
+</body>
+</html>
