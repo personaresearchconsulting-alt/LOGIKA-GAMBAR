@@ -120,6 +120,107 @@
         .btn:hover {
             background: #14365d;
         }
+        .folder-contents {
+            display: none;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            text-align: left;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .folder-contents.open {
+            display: flex;
+        }
+        .folder-item {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .folder-item-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .folder-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .folder-links a,
+        .folder-links button {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 7px 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 0.2s;
+        }
+        .folder-links a:hover,
+        .folder-links button:hover {
+            border-color: var(--gold);
+        }
+        .pdf-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 35, 64, 0.72);
+            z-index: 200;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+        .pdf-modal-backdrop.open {
+            display: flex;
+        }
+        .pdf-modal {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+        }
+        .pdf-modal-header {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .pdf-modal-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pdf-modal-actions a,
+        .pdf-modal-actions button {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .pdf-frame {
+            width: 100%;
+            height: 68vh;
+            border: 0;
+            display: block;
+        }
         footer {
             text-align: center;
             padding: 20px;
@@ -144,13 +245,37 @@
         </div>
 
         <div class="menu-grid">
-            <!-- Menu 1 -->
+            <!-- Folder LOGIKA GAMBAR (menggantikan Menu 1) -->
             <div class="menu-card">
                 <div>
-                    <h3>Logika Gambar Spasial 1</h3>
-                    <p>Modul latihan kecerdasan visual dasar & orientasi spasial (50 soal komprehensif).</p>
+                    <h3>LOGIKA GAMBAR</h3>
+                    <p>Folder modul latihan kecerdasan visual, orientasi spasial, dan materi PDF.</p>
                 </div>
-                <a href="visual_1.html" class="btn">Mulai Simulasi 1</a>
+                <button type="button" class="btn" id="btnToggleLogikaGambar" onclick="toggleLogikaGambarFolder()">Buka Folder</button>
+
+                <div class="folder-contents" id="logikaGambarContents">
+                    <div class="folder-item">
+                        <div class="folder-item-title">Logika Gambar 1</div>
+                        <div class="folder-links">
+                            <a href="visual_1.html">Mulai Simulasi 1 (visual_1.html)</a>
+                        </div>
+                    </div>
+
+                    <div class="folder-item">
+                        <div class="folder-item-title">Logika Gambar 2</div>
+                        <div class="folder-links">
+                            <a href="spasial_vigural_1.html">spasial_vigural_1.html</a>
+                            <a href="spasial_vigural_2.html">spasial_vigural_2.html</a>
+                        </div>
+                    </div>
+
+                    <div class="folder-item">
+                        <div class="folder-item-title">Materi</div>
+                        <div class="folder-links">
+                            <button type="button" onclick="openMateriPdf('materi.pdf')">materi.pdf (Baca / Download / Print)</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Menu 2 -->
@@ -171,7 +296,7 @@
                 <a href="visual_3.html" class="btn">Mulai Simulasi 3</a>
             </div>
 
-           <!-- Menu 4 -->
+            <!-- Menu 4 -->
             <div class="menu-card">
                 <div>
                     <h3>Logika Gambar Spasial 4</h3>
@@ -180,7 +305,7 @@
                 <a href="logika_gbr_1.html" class="btn">Mulai Simulasi 2</a>
             </div>
 
-          <!-- Menu 5 -->
+            <!-- Menu 5 -->
             <div class="menu-card">
                 <div>
                     <h3>Logika Gambar Spasial 5</h3>
@@ -189,7 +314,7 @@
                 <a href="logika_gbr_2.html" class="btn">Mulai Simulasi 2</a>
             </div>
 
-         <!-- Menu 6 -->
+            <!-- Menu 6 -->
             <div class="menu-card">
                 <div>
                     <h3>Logika Gambar Spasial 6</h3>
@@ -197,15 +322,84 @@
                 </div>
                 <a href="logika_gbr_3.html" class="btn">Mulai Simulasi 2</a>
             </div>
+        </div>
+    </div>
 
-
-
+    <div class="pdf-modal-backdrop" id="materiPdfModal" role="dialog" aria-modal="true" aria-labelledby="materiPdfTitle" onclick="handlePdfBackdropClick(event)">
+        <div class="pdf-modal">
+            <div class="pdf-modal-header">
+                <strong id="materiPdfTitle">materi.pdf</strong>
+                <div class="pdf-modal-actions">
+                    <a id="materiPdfDownload" href="materi.pdf" download="materi.pdf">Download</a>
+                    <button type="button" onclick="printMateriPdf()">Print</button>
+                    <button type="button" onclick="closeMateriPdf()">Tutup</button>
+                </div>
+            </div>
+            <iframe id="materiPdfFrame" class="pdf-frame" title="Materi PDF"></iframe>
         </div>
     </div>
 
     <footer>
         &copy; 2026 Persona Research & Consulting. All Rights Reserved.
     </footer>
+
+    <script>
+        function toggleLogikaGambarFolder() {
+            const box = document.getElementById('logikaGambarContents');
+            const btn = document.getElementById('btnToggleLogikaGambar');
+            if (!box || !btn) return;
+            const isOpen = box.classList.toggle('open');
+            btn.textContent = isOpen ? 'Tutup Folder' : 'Buka Folder';
+        }
+
+        function openMateriPdf(pdfUrl) {
+            const modal = document.getElementById('materiPdfModal');
+            const frame = document.getElementById('materiPdfFrame');
+            const dl = document.getElementById('materiPdfDownload');
+            const title = document.getElementById('materiPdfTitle');
+            if (title) title.textContent = pdfUrl;
+            if (dl) {
+                dl.href = pdfUrl;
+                dl.setAttribute('download', pdfUrl);
+            }
+            if (frame) frame.src = pdfUrl;
+            if (modal) modal.classList.add('open');
+        }
+
+        function closeMateriPdf() {
+            const modal = document.getElementById('materiPdfModal');
+            const frame = document.getElementById('materiPdfFrame');
+            if (modal) modal.classList.remove('open');
+            if (frame) frame.src = '';
+        }
+
+        function handlePdfBackdropClick(event) {
+            if (event.target && event.target.id === 'materiPdfModal') {
+                closeMateriPdf();
+            }
+        }
+
+        function printMateriPdf() {
+            const frame = document.getElementById('materiPdfFrame');
+            const dl = document.getElementById('materiPdfDownload');
+            if (frame && frame.contentWindow) {
+                try {
+                    frame.contentWindow.focus();
+                    frame.contentWindow.print();
+                    return;
+                } catch (_) {}
+            }
+            if (dl && dl.href) {
+                window.open(dl.href, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeMateriPdf();
+            }
+        });
+    </script>
 
 </body>
 </html>
