@@ -167,13 +167,15 @@
         .folder-links button:hover {
             border-color: var(--gold);
         }
+
+        /* MODAL PDF LEBIH LUAS & NYAMAN DIBACA */
         .pdf-modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(11, 35, 64, 0.72);
+            background: rgba(11, 35, 64, 0.85);
             z-index: 200;
-            padding: 20px;
+            padding: 10px;
             align-items: center;
             justify-content: center;
         }
@@ -181,22 +183,26 @@
             display: flex;
         }
         .pdf-modal {
-            width: 100%;
-            max-width: 900px;
+            width: 96vw;
+            max-width: 1400px;
+            height: 95vh;
             background: #ffffff;
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
         }
         .pdf-modal-header {
             background: var(--navy);
             color: #ffffff;
-            padding: 14px 20px;
+            padding: 12px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
         .pdf-modal-actions {
             display: flex;
@@ -217,10 +223,13 @@
         }
         .pdf-frame {
             width: 100%;
-            height: 68vh;
+            flex: 1;
+            min-height: 0;
             border: 0;
             display: block;
+            background: #e2e8f0;
         }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -330,6 +339,7 @@
             <div class="pdf-modal-header">
                 <strong id="materiPdfTitle">materi.pdf</strong>
                 <div class="pdf-modal-actions">
+                    <a id="materiPdfNewTab" href="materi.pdf" target="_blank" rel="noopener noreferrer">Tab Baru</a>
                     <a id="materiPdfDownload" href="materi.pdf" download="materi.pdf">Download</a>
                     <button type="button" onclick="printMateriPdf()">Print</button>
                     <button type="button" onclick="closeMateriPdf()">Tutup</button>
@@ -356,14 +366,17 @@
             const modal = document.getElementById('materiPdfModal');
             const frame = document.getElementById('materiPdfFrame');
             const dl = document.getElementById('materiPdfDownload');
+            const newTab = document.getElementById('materiPdfNewTab');
             const title = document.getElementById('materiPdfTitle');
             if (title) title.textContent = pdfUrl;
             if (dl) {
                 dl.href = pdfUrl;
                 dl.setAttribute('download', pdfUrl);
             }
-            if (frame) frame.src = pdfUrl;
+            if (newTab) newTab.href = pdfUrl;
+            if (frame) frame.src = pdfUrl + '#view=FitH';
             if (modal) modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeMateriPdf() {
@@ -371,6 +384,7 @@
             const frame = document.getElementById('materiPdfFrame');
             if (modal) modal.classList.remove('open');
             if (frame) frame.src = '';
+            document.body.style.overflow = '';
         }
 
         function handlePdfBackdropClick(event) {
