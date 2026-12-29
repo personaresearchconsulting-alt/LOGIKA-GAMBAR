@@ -414,6 +414,22 @@
 // =====================================================================
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyFxmO0ocvr5HqK2WuGyjt7_JeTOcs4vGDg7QZejeiE2QvCP_qkonJcZc5hz9AFW2Vg/exec";
 
+// Ambil token sesi yang diteruskan dari Persona Class melalui halaman POLRI.
+// Mendukung format hash (#prcToken=...), query (?prcToken=...), dan nama alternatif.
+function getPRCSessionToken() {
+  const hashText = window.location.hash.replace(/^#/, '');
+  const hashParams = new URLSearchParams(hashText);
+  const queryParams = new URLSearchParams(window.location.search);
+  return (
+    hashParams.get('prcToken') ||
+    hashParams.get('sessionToken') ||
+    queryParams.get('prcToken') ||
+    queryParams.get('sessionToken') ||
+    ''
+  ).trim();
+}
+
+const PRC_SESSION_TOKEN = getPRCSessionToken();
 let lastPayload = null;
 
 async function submitToGAS(payload) {
@@ -1648,7 +1664,17 @@ function finishExam() {
   const waktuMulaiStr = startTime.toLocaleTimeString('id-ID', { hour12: false });
   const waktuSelesaiStr = endTime.toLocaleTimeString('id-ID', { hour12: false });
 
+  if (!PRC_SESSION_TOKEN) {
+    const gasStatus = document.getElementById('gasStatus');
+    if (gasStatus) gasStatus.textContent = 'Status Google Sheets: TOKEN TIDAK DITEMUKAN — buka tes melalui login Persona Class.';
+    console.warn('Token sesi PRC tidak ditemukan pada URL halaman tes.');
+  }
+
   submitToGAS({
+    // Token akun login dipakai GAS untuk memetakan peserta sebenarnya.
+    // Jangan mengganti SessionID ujian: keduanya memiliki fungsi berbeda.
+    sessionToken: PRC_SESSION_TOKEN,
+    prcToken: PRC_SESSION_TOKEN,
     SessionID: sessionId,
     sessionId,
     NamaSiswa: namaSiswa,
